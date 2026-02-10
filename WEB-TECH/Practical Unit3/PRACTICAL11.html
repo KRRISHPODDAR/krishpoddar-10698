@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Arithmetic Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 40px;
+            background-color: #f9f9f9;
+        }
+
+        input,
+        select,
+        button {
+            padding: 6px;
+            margin: 5px 0;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        #result {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Arithmetic Calculator</h2>
+
+    <label>
+        Number 1:
+        <input id="n1" type="number">
+    </label>
+    <br><br>
+
+    <label>
+        Number 2:
+        <input id="n2" type="number">
+    </label>
+    <br><br>
+
+    <label>
+        Operation:
+        <select id="op">
+            <option value="+">Addition (+)</option>
+            <option value="-">Subtraction (-)</option>
+            <option value="*">Multiplication (*)</option>
+            <option value="/">Division (/)</option>
+        </select>
+    </label>
+    <br><br>
+
+    <button onclick="calc()">Calculate</button>
+
+    <p id="result"></p>
+
+    <script>
+        function calc() {
+            let a = parseFloat(document.getElementById("n1").value);
+            let b = parseFloat(document.getElementById("n2").value);
+            let op = document.getElementById("op").value;
+            let result;
+
+            if (isNaN(a) || isNaN(b)) {
+                document.getElementById("result").innerHTML = "Please enter valid numbers.";
+                return;
+            }
+
+            switch (op) {
+                case "+":
+                    result = a + b;
+                    break;
+                case "-":
+                    result = a - b;
+                    break;
+                case "*":
+                    result = a * b;
+                    break;
+                case "/":
+                    if (b === 0) {
+                        document.getElementById("result").innerHTML = "Cannot divide by zero.";
+                        return;
+                    }
+                    result = a / b;
+                    break;
+            }
+
+            document.getElementById("result").innerHTML = "Result: " + result;
+        }
+    </script>
+</body>
+</html>

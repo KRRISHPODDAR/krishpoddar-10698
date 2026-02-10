@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User-Defined Functions & Scope Demo</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #eef7ff;
+            padding: 20px;
+        }
+
+        h3 {
+            color: #4b0082;
+        }
+
+        p {
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+
+        .func { background-color: #caffcc; }
+        .var { background-color: #ffd9c7; }
+        .let { background-color: #ffeaa7; }
+        .const { background-color: #d3e6ff; }
+        .block { background-color: #ffc4f0; }
+        .outside { background-color: #c9ffd1; }
+    </style>
+</head>
+
+<body>
+    <h3>User-Defined Functions & Scope Demo</h3>
+    <div id="output"></div>
+
+    <script>
+        const out = document.getElementById("output");
+
+        // User-defined function
+        function greet(name) {
+            return "Hello " + name + "!";
+        }
+
+        // ONLY first name → replaced with "Krish"
+        out.innerHTML += `<p class="func">${greet("Krish")}</p>`;
+
+        // Variable declarations
+        var a = 10;
+        let b = 20;
+        const c = 30;
+
+        out.innerHTML += `<p class="var">var a = ${a}</p>`;
+        out.innerHTML += `<p class="let">let b = ${b}</p>`;
+        out.innerHTML += `<p class="const">const c = ${c}</p>`;
+
+        // Block scope demonstration
+        {
+            var a = 100;     // function-scoped
+            let b = 200;     // block-scoped
+            const c = 300;   // block-scoped
+
+            out.innerHTML += `<p class="block">Inside block → a:${a}, b:${b}, c:${c}</p>`;
+        }
+
+        out.innerHTML += `<p class="outside">Outside block → a:${a}, b:${b}, c:${c}</p>`;
+    </script>
+</body>
+</html>

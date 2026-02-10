@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Event Listener Demo</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            padding: 30px;
+            background-color: #f9f9f9;
+        }
+
+        .box {
+            width: 150px;
+            height: 150px;
+            background-color: royalblue;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        .active {
+            background-color: crimson;
+            transform: scale(1.1);
+        }
+
+        .highlight {
+            border: 4px solid gold;
+        }
+
+        input {
+            padding: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 8px 14px;
+            margin-right: 8px;
+            margin-top: 10px;
+            cursor: pointer;
+            border: none;
+            border-radius: 6px;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Mouse & Keyboard Event Interactivity</h2>
+
+    <!-- Mouse Event Area -->
+    <div id="box" class="box"></div>
+
+    <button id="addBtn">Add Click Event</button>
+    <button id="removeBtn">Remove Click Event</button>
+
+    <br><br>
+
+    <!-- Keyboard Event Area -->
+    <input type="text" id="inputBox" placeholder="Type something...">
+    <p id="output"></p>
+
+    <script>
+        const box = document.getElementById("box");
+        const addBtn = document.getElementById("addBtn");
+        const removeBtn = document.getElementById("removeBtn");
+        const inputBox = document.getElementById("inputBox");
+        const output = document.getElementById("output");
+
+        // ===== Mouse Events =====
+
+        function boxClick() {
+            box.classList.toggle("active");
+        }
+
+        // Add click event to box
+        addBtn.addEventListener("click", () => {
+            box.addEventListener("click", boxClick);
+            alert("Click event added to box");
+        });
+
+        // Remove click event from box
+        removeBtn.addEventListener("click", () => {
+            box.removeEventListener("click", boxClick);
+            alert("Click event removed from box");
+        });
+
+        // Hover events
+        box.addEventListener("mouseenter", () => {
+            box.classList.add("highlight");
+        });
+
+        box.addEventListener("mouseleave", () => {
+            box.classList.remove("highlight");
+        });
+
+        // ===== Keyboard Events =====
+
+        inputBox.addEventListener("keydown", (e) => {
+            output.innerText = "Key Down: " + e.key;
+        });
+
+        inputBox.addEventListener("keyup", (e) => {
+            output.innerText = "Key Up: " + e.key;
+        });
+
+        // Global keyboard event
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                alert("Enter key pressed!");
+            }
+        });
+    </script>
+</body>
+</html>

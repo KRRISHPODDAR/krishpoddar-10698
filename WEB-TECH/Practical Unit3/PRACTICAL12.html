@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JS Conditional & Loops</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f0faff;
+            padding: 20px;
+        }
+
+        h3 {
+            color: #5a00b5;
+        }
+
+        p {
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+
+        .cond { background-color: #c3ffcd; }
+        .for { background-color: #ffd2d2; }
+        .while { background-color: #ffeaaa; }
+        .do { background-color: #c7e7ff; }
+    </style>
+</head>
+
+<body>
+    <h3>JS Conditional & Loops</h3>
+    <div id="out"></div>
+
+    <script>
+        const out = document.getElementById("out");
+
+        // Conditional
+        let a = 5, b = 8;
+        if (a < b) {
+            out.innerHTML += `<p class="cond">a &lt; b : TRUE</p>`;
+        }
+
+        // For loop
+        for (let i = 1; i <= 3; i++) {
+            out.innerHTML += `<p class="for">For Loop: ${i}</p>`;
+        }
+
+        // While loop
+        let j = 1;
+        while (j <= 3) {
+            out.innerHTML += `<p class="while">While Loop: ${j}</p>`;
+            j++;
+        }
+
+        // Do-while loop
+        let k = 1;
+        do {
+            out.innerHTML += `<p class="do">Do-While Loop: ${k}</p>`;
+            k++;
+        } while (k <= 3);
+    </script>
+</body>
+</html>

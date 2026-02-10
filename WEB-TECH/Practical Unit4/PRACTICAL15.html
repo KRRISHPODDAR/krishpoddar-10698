@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DOM Manipulation Demo</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #eef7ff;
+            padding: 20px;
+        }
+
+        h3 {
+            color: #4b0082;
+        }
+
+        p {
+            padding: 6px;
+        }
+
+        button {
+            padding: 6px 12px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        #output {
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        .success {
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+    <h3>DOM Manipulation Demo</h3>
+
+    <p id="msg1">Message 1</p>
+    <p class="msg2">Message 2</p>
+
+    <button onclick="changeText()">Click to Change Text</button>
+
+    <div id="output"></div>
+
+    <script>
+        function changeText() {
+            // Using getElementById
+            document.getElementById("msg1").innerHTML =
+                "Updated using getElementById()";
+
+            // Using querySelector
+            document.querySelector(".msg2").innerHTML =
+                "Updated using querySelector()";
+
+            // Output message
+            document.getElementById("output").innerHTML =
+                "<span class='success'>DOM updated successfully!</span>";
+        }
+    </script>
+</body>
+</html>

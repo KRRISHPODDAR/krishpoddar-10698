@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Show Hide & Toggle Class</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        .box {
+            width: 200px;
+            height: 120px;
+            background-color: steelblue;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            transition: all 0.4s ease;
+        }
+
+        /* Hidden state */
+        .hidden {
+            display: none;
+        }
+
+        /* Active style */
+        .active {
+            background-color: crimson;
+            transform: scale(1.1);
+            border-radius: 12px;
+        }
+
+        button {
+            padding: 10px 15px;
+            cursor: pointer;
+            margin-right: 10px;
+            border: none;
+            border-radius: 6px;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Show / Hide & Toggle Class Demo</h2>
+
+    <button onclick="toggleBox()">Show / Hide</button>
+    <button onclick="toggleStyle()">Toggle Style</button>
+
+    <div id="myBox" class="box">
+        Hello Box
+    </div>
+
+    <script>
+        const box = document.getElementById("myBox");
+
+        // Show / Hide element using class toggle
+        function toggleBox() {
+            box.classList.toggle("hidden");
+        }
+
+        // Toggle CSS style class
+        function toggleStyle() {
+            box.classList.toggle("active");
+        }
+    </script>
+</body>
+</html>

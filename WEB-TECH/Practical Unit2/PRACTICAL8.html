@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CSS Selectors Demo</title>
+
+    <style>
+        /* Universal selector */
+        * {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* Group selector */
+        h1,
+        h2 {
+            color: darkblue;
+        }
+
+        /* Class selector */
+        .highlight {
+            background-color: yellow;
+            padding: 5px;
+        }
+
+        /* ID selector */
+        #main {
+            border: 2px solid black;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        /* Descendant selector */
+        div p {
+            color: green;
+        }
+
+        body {
+            margin: 40px;
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>CSS Selectors Example</h1>
+
+    <h2 class="highlight">
+        Styled with Class Selector
+    </h2>
+
+    <div id="main">
+        <p>
+            This paragraph is inside a div (descendant selector).
+        </p>
+    </div>
+
+    <p>
+        This paragraph is outside the div.
+    </p>
+</body>
+</html>

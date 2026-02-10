@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Marks Table</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 40px;
+            background-color: #f9f9f9;
+        }
+
+        table {
+            width: 60%;
+            border-collapse: collapse;
+            margin: auto;
+            text-align: center;
+            background-color: #ffffff;
+        }
+
+        caption {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #333;
+            padding: 10px;
+        }
+
+        th {
+            background-color: #eaeaea;
+        }
+
+        tfoot td {
+            text-align: right;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <table>
+        <caption>Student Marks</caption>
+
+        <tr>
+            <th rowspan="2">Name</th>
+            <th colspan="2">Scores</th>
+        </tr>
+
+        <tr>
+            <th>Math</th>
+            <th>Science</th>
+        </tr>
+
+        <tr>
+            <td>Ravi</td>
+            <td>85</td>
+            <td>90</td>
+        </tr>
+
+        <tr>
+            <td>Neha</td>
+            <td>88</td>
+            <td>92</td>
+        </tr>
+
+        <tr>
+            <td colspan="3" style="text-align: right;">
+                Average: 88.75
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
